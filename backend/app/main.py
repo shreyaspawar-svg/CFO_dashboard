@@ -14,6 +14,7 @@ from app.routers import (
     overview,
     peers,
     quote,
+    segments,
     ratios,
     universe,
     valuation,
@@ -44,6 +45,7 @@ app.include_router(overview.router)
 app.include_router(glossary.router)
 app.include_router(admin.router)
 app.include_router(kpi_scorecard.router)
+app.include_router(segments.router)
 
 
 @app.get("/api/health")

@@ -31,6 +31,15 @@ export type CashFlowSankey = components["schemas"]["CashFlowSankey"];
 export type KpiScorecardResponse = components["schemas"]["KpiScorecardResponse"];
 export type KpiScorecardGroup = components["schemas"]["KpiScorecardGroup"];
 export type KpiScorecardEntry = components["schemas"]["KpiScorecardEntry"];
+export type SegmentsResponse = components["schemas"]["SegmentsResponse"];
+export type KpiForecast = components["schemas"]["KpiForecast"];
+export type TargetPlan = components["schemas"]["TargetPlan"];
+
+export interface SegmentPlanParams {
+  metric: "revenue" | "ebitda";
+  target: number;
+  targetFy: string;
+}
 
 class ApiError extends Error {
   constructor(
@@ -87,6 +96,12 @@ export const api = {
   glossary: () => apiFetch<GlossaryResponse>("/api/glossary"),
   kpiScorecard: (symbol: string) =>
     apiFetch<KpiScorecardResponse>(`/api/kpi-scorecard/${encodeURIComponent(symbol)}`),
+  segments: (symbol: string, plan?: SegmentPlanParams) => {
+    const qs = plan
+      ? `?${new URLSearchParams({ metric: plan.metric, target: String(plan.target), target_fy: plan.targetFy })}`
+      : "";
+    return apiFetch<SegmentsResponse>(`/api/segments/${encodeURIComponent(symbol)}${qs}`);
+  },
 };
 
 export { ApiError };

@@ -803,6 +803,8 @@ UI redesign — news/legend/P-E-band/shareholding-fallback fixes plus a switch t
 
 RIL single-company pivot — dashboard locked to Reliance Industries only (sector/company selector, ⌘K search, 50-symbol ticker tape removed; backend stays multi-company-capable), plus a new 9th "KPI Scorecard" tab (20 board-level KPIs, quarter-over-quarter, 15/20 computed from free data and 5/20 honestly marked unavailable -- see backend/app/services/kpi_scorecard_engine.py's docstring) — see branch `ril-single-company`, not merged to main/deployed.
 
+Mid-semester review changes — headline KPIs cut 12→6 (ROE, ROCE, P/E, interest coverage, PAT growth, FCF removed); Valuation and Shareholding & Events tabs and the Balance Sheet "Equity & BVPS" chart removed; Ratios trimmed to operational metrics (no EBIT/PAT margin, ROE/ROCE, D/E, net debt/EBITDA, Liquidity group); new "Sustainability (BRSR)" scorecard group (8 KPIs from RIL's BRSR FY25, cited in backend/data/brsr_reliance.json); new "Segments & Forecast" tab (segment contribution weights, target planner, Holt damped-trend forecast with walk-forward back-test for 5 operational KPIs, data cited in backend/data/reliance_segments.json) — local only, not yet committed/deployed.
+
 ---
 
 ### Phase 5 — Live data layer

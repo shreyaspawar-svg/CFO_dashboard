@@ -1,5 +1,5 @@
 import { useQuery, type Query } from "@tanstack/react-query";
-import { api, type QuoteResponse } from "@/lib/api";
+import { api, type QuoteResponse, type SegmentPlanParams } from "@/lib/api";
 
 // staleTime values mirror the backend's own cache TTLs (see
 // backend/app/config.py) so the frontend doesn't poll faster than the data
@@ -146,6 +146,18 @@ export function useKpiScorecard(symbol: string | null) {
     queryFn: () => api.kpiScorecard(symbol as string),
     enabled: !!symbol,
     staleTime: STALE_TIME.kpiScorecard,
+  });
+}
+
+export function useSegments(symbol: string | null, plan?: SegmentPlanParams) {
+  return useQuery({
+    queryKey: ["segments", symbol, plan ?? null],
+    queryFn: () => api.segments(symbol as string, plan),
+    enabled: !!symbol,
+    staleTime: STALE_TIME.financials,
+    // Keep the previous plan on screen while a new target is computed, so
+    // the charts don't flash empty on every keystroke-driven refetch.
+    placeholderData: (prev) => prev,
   });
 }
 

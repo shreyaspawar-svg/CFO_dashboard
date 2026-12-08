@@ -205,29 +205,6 @@ export function BalanceSheetTab({ symbol, template }: { symbol: string; template
         />
       )}
 
-      <ChartCard
-        title="Equity & book value per share"
-        option={{
-          grid: { left: 64, right: 56, top: 40, bottom: 40 },
-          legend: { top: 0, left: "center", data: ["Equity", "BVPS"] },
-          xAxis: { type: "category", data: periods.map((p) => p.fiscal_year), axisLabel: { color: theme.muted } },
-          yAxis: [
-            { type: "value", name: "₹ Cr", axisLabel: { color: theme.muted } },
-            { type: "value", name: "₹/share", axisLabel: { color: theme.muted }, splitLine: { show: false } },
-          ],
-          series: [
-            { name: "Equity", type: "bar", data: periods.map((p) => p.liabilities_equity["Equity"] ?? null) },
-            { name: "BVPS", type: "line", yAxisIndex: 1, data: periods.map((p) => p.bvps) },
-          ],
-        }}
-        height={260}
-        csv={{
-          filename: `${symbol}_equity_bvps.csv`,
-          headers: ["Period", "Equity", "BVPS"],
-          rows: periods.map((p) => [p.fiscal_year, p.liabilities_equity["Equity"] ?? null, p.bvps]),
-        }}
-      />
-
       {template === "general" && rHistory && (
         <ChartCard
           title="Working-capital days & cash conversion cycle"

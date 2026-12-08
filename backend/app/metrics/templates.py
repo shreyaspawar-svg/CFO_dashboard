@@ -56,16 +56,10 @@ KPI_DEFINITIONS: dict[Template, list[KPIDef]] = {
     "general": [
         {"key": "revenue_growth", "label": "Revenue growth", "available": True},
         {"key": "ebitda_growth", "label": "EBITDA growth", "available": True},
-        {"key": "pat_growth", "label": "PAT growth", "available": True},
         {"key": "ebitda_margin", "label": "EBITDA margin", "available": True},
-        {"key": "roce", "label": "ROCE", "available": True},
-        {"key": "roe", "label": "ROE", "available": True},
         {"key": "debt_to_equity", "label": "D/E", "available": True},
-        {"key": "interest_coverage", "label": "Interest coverage", "available": True},
         {"key": "cash_conversion_cycle", "label": "Working-capital days", "available": True},
-        {"key": "fcf", "label": "FCF", "available": True},
         {"key": "ev_ebitda", "label": "EV/EBITDA", "available": True},
-        {"key": "pe", "label": "P/E", "available": True},
     ],
 }
 

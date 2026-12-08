@@ -225,6 +225,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/segments/{symbol}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Segments */
+        get: operations["get_segments_api_segments__symbol__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -441,6 +458,17 @@ export interface components {
             cash_flow_detail?: components["schemas"]["CashFlowPeriodDetail"][];
             cash_flow_sankey?: components["schemas"]["CashFlowSankey"] | null;
         };
+        /** ForecastPoint */
+        ForecastPoint: {
+            /** Label */
+            label: string;
+            /** Value */
+            value: number;
+            /** Lower */
+            lower: number;
+            /** Upper */
+            upper: number;
+        };
         /** GlossaryEntry */
         GlossaryEntry: {
             /** Label */
@@ -486,6 +514,42 @@ export interface components {
             /** Warnings */
             warnings?: string[];
         };
+        /** KpiForecast */
+        KpiForecast: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "inr_cr" | "pct";
+            /** History Labels */
+            history_labels: string[];
+            /** History */
+            history: number[];
+            /** Forecast */
+            forecast: components["schemas"]["ForecastPoint"][];
+            /** Alpha */
+            alpha: number;
+            /** Beta */
+            beta: number;
+            /** Phi */
+            phi: number;
+            /** Backtest Quarters */
+            backtest_quarters: number;
+            /** Backtest Mape */
+            backtest_mape: number | null;
+            /** Naive Mape */
+            naive_mape: number | null;
+            /** Linear Mape */
+            linear_mape: number | null;
+            /** Beats Naive */
+            beats_naive: boolean | null;
+            /** Insight */
+            insight: string;
+        };
         /** KpiScorecardEntry */
         KpiScorecardEntry: {
             /** Key */
@@ -515,6 +579,17 @@ export interface components {
             reason?: string | null;
             /** Driver Note */
             driver_note?: string | null;
+            /** Comparison */
+            comparison?: ("QoQ" | "YoY") | null;
+            /**
+             * Lower Is Better
+             * @default false
+             */
+            lower_is_better: boolean;
+            /** Decimals */
+            decimals?: number | null;
+            /** Suffix */
+            suffix?: string | null;
         };
         /** KpiScorecardGroup */
         KpiScorecardGroup: {
@@ -522,6 +597,10 @@ export interface components {
             name: string;
             /** Entries */
             entries: components["schemas"]["KpiScorecardEntry"][];
+            /** Source Note */
+            source_note?: string | null;
+            /** Source Url */
+            source_url?: string | null;
         };
         /** KpiScorecardResponse */
         KpiScorecardResponse: {
@@ -672,6 +751,23 @@ export interface components {
             altman: components["schemas"]["AltmanZDetailOut"];
             piotroski?: components["schemas"]["PiotroskiDetailOut"] | null;
         };
+        /** QuarterlySegmentSeries */
+        QuarterlySegmentSeries: {
+            /** Labels */
+            labels: string[];
+            /** Revenue */
+            revenue: {
+                [key: string]: number[];
+            };
+            /** Ebitda */
+            ebitda: {
+                [key: string]: number[];
+            };
+            /** Revenue From Operations */
+            revenue_from_operations: number[];
+            /** Total Ebitda */
+            total_ebitda: number[];
+        };
         /** QuoteResponse */
         QuoteResponse: {
             /** Symbol */
@@ -821,6 +917,85 @@ export interface components {
             /** Companies */
             companies: components["schemas"]["CompanyRef"][];
         };
+        /** SegmentFigure */
+        SegmentFigure: {
+            /** Segment */
+            segment: string;
+            /** Label */
+            label: string;
+            /** Revenue */
+            revenue: number;
+            /** Ebitda */
+            ebitda: number;
+            /** Revenue Share */
+            revenue_share: number | null;
+            /** Ebitda Share */
+            ebitda_share: number | null;
+            /** Ebitda Margin */
+            ebitda_margin: number | null;
+        };
+        /** SegmentPlanRow */
+        SegmentPlanRow: {
+            /** Segment */
+            segment: string;
+            /** Label */
+            label: string;
+            /** Base */
+            base: number;
+            /** Historical Cagr */
+            historical_cagr: number | null;
+            /** Projected Value */
+            projected_value: number;
+            /** Required Cagr Shared */
+            required_cagr_shared: number | null;
+            /** Required Cagr Single */
+            required_cagr_single: number | null;
+        };
+        /** SegmentYear */
+        SegmentYear: {
+            /** Fiscal Year */
+            fiscal_year: string;
+            /** Period End */
+            period_end: string;
+            /** Segments */
+            segments: components["schemas"]["SegmentFigure"][];
+            /** Gross Revenue */
+            gross_revenue: number;
+            /** Revenue From Operations */
+            revenue_from_operations: number;
+            /** Total Ebitda */
+            total_ebitda: number;
+        };
+        /** SegmentsResponse */
+        SegmentsResponse: {
+            /** Symbol */
+            symbol: string;
+            /** Source */
+            source: string;
+            /**
+             * As Of
+             * Format: date-time
+             */
+            as_of: string;
+            /** Basis */
+            basis: string;
+            /** Notes */
+            notes?: string[];
+            /** Sources */
+            sources?: {
+                [key: string]: string;
+            }[];
+            /** Warnings */
+            warnings?: string[];
+            /** Annual */
+            annual: components["schemas"]["SegmentYear"][];
+            quarterly: components["schemas"]["QuarterlySegmentSeries"];
+            /** Forecasts */
+            forecasts: components["schemas"]["KpiForecast"][];
+            /** Model Description */
+            model_description: string;
+            plan?: components["schemas"]["TargetPlan"] | null;
+        };
         /** SensitivityTable */
         SensitivityTable: {
             /** Wacc Values Pct */
@@ -854,6 +1029,38 @@ export interface components {
             numerator: number;
             /** Denominator */
             denominator: number;
+        };
+        /** TargetPlan */
+        TargetPlan: {
+            /**
+             * Metric
+             * @enum {string}
+             */
+            metric: "revenue" | "ebitda";
+            /** Target Value */
+            target_value: number;
+            /** Base Fy */
+            base_fy: string;
+            /** Target Fy */
+            target_fy: string;
+            /** Years */
+            years: number;
+            /** Base Total */
+            base_total: number;
+            /** Projected Total */
+            projected_total: number;
+            /** Gap */
+            gap: number;
+            /** Required Cagr Total */
+            required_cagr_total: number | null;
+            /** Projected Cagr Total */
+            projected_cagr_total: number | null;
+            /** Uniform Uplift Pp */
+            uniform_uplift_pp: number;
+            /** Segments */
+            segments: components["schemas"]["SegmentPlanRow"][];
+            /** Insight */
+            insight: string;
         };
         /** UniverseResponse */
         UniverseResponse: {
@@ -1327,6 +1534,44 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["KpiScorecardResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_segments_api_segments__symbol__get: {
+        parameters: {
+            query?: {
+                /** @description Target metric for the planner */
+                metric?: ("revenue" | "ebitda") | null;
+                /** @description Target value in ₹ crore */
+                target?: number | null;
+                /** @description Target fiscal year, e.g. FY30 */
+                target_fy?: string | null;
+            };
+            header?: never;
+            path: {
+                symbol: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SegmentsResponse"];
                 };
             };
             /** @description Validation Error */

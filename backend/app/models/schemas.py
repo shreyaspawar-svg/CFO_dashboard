@@ -389,11 +389,23 @@ class KpiScorecardEntry(BaseModel):
     method: Literal["computed", "unavailable"] = "unavailable"
     reason: str | None = None
     driver_note: str | None = None
+    # Comparison basis when it isn't simply quarter-on-quarter (BRSR
+    # disclosures are annual, so their KPIs compare YoY).
+    comparison: Literal["QoQ", "YoY"] | None = None
+    # A fall is the good direction (emissions, waste, injury rates...).
+    lower_is_better: bool = False
+    # Display hints for "count"-unit metrics that carry their own unit
+    # (e.g. tCO2e, GJ/t), which the fixed `unit` enum can't express.
+    decimals: int | None = None
+    suffix: str | None = None
 
 
 class KpiScorecardGroup(BaseModel):
     name: str
     entries: list[KpiScorecardEntry]
+    # Citation for groups sourced outside the financial statements (BRSR).
+    source_note: str | None = None
+    source_url: str | None = None
 
 
 class KpiScorecardResponse(BaseModel):
@@ -404,3 +416,99 @@ class KpiScorecardResponse(BaseModel):
     prior_quarter_label: str | None = None
     warnings: list[str] = Field(default_factory=list)
     groups: list[KpiScorecardGroup]
+
+
+# --- Segments & Forecast (mid-semester review items 8 & 9) ---
+
+
+class SegmentFigure(BaseModel):
+    segment: str
+    label: str
+    revenue: float
+    ebitda: float
+    revenue_share: float | None
+    ebitda_share: float | None
+    ebitda_margin: float | None
+
+
+class SegmentYear(BaseModel):
+    fiscal_year: str
+    period_end: str
+    segments: list[SegmentFigure]
+    gross_revenue: float
+    revenue_from_operations: float
+    total_ebitda: float
+
+
+class QuarterlySegmentSeries(BaseModel):
+    labels: list[str]
+    revenue: dict[str, list[float]]
+    ebitda: dict[str, list[float]]
+    revenue_from_operations: list[float]
+    total_ebitda: list[float]
+
+
+class ForecastPoint(BaseModel):
+    label: str
+    value: float
+    lower: float
+    upper: float
+
+
+class KpiForecast(BaseModel):
+    key: str
+    label: str
+    unit: Literal["inr_cr", "pct"]
+    history_labels: list[str]
+    history: list[float]
+    forecast: list[ForecastPoint]
+    alpha: float
+    beta: float
+    phi: float
+    backtest_quarters: int
+    backtest_mape: float | None
+    naive_mape: float | None
+    linear_mape: float | None
+    beats_naive: bool | None
+    insight: str
+
+
+class SegmentPlanRow(BaseModel):
+    segment: str
+    label: str
+    base: float
+    historical_cagr: float | None
+    projected_value: float
+    required_cagr_shared: float | None
+    required_cagr_single: float | None
+
+
+class TargetPlan(BaseModel):
+    metric: Literal["revenue", "ebitda"]
+    target_value: float
+    base_fy: str
+    target_fy: str
+    years: int
+    base_total: float
+    projected_total: float
+    gap: float
+    required_cagr_total: float | None
+    projected_cagr_total: float | None
+    uniform_uplift_pp: float
+    segments: list[SegmentPlanRow]
+    insight: str
+
+
+class SegmentsResponse(BaseModel):
+    symbol: str
+    source: str
+    as_of: datetime
+    basis: str
+    notes: list[str] = Field(default_factory=list)
+    sources: list[dict[str, str]] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    annual: list[SegmentYear]
+    quarterly: QuarterlySegmentSeries
+    forecasts: list[KpiForecast]
+    model_description: str
+    plan: TargetPlan | None = None

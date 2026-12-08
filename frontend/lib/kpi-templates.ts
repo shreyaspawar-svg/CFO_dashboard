@@ -54,16 +54,10 @@ const KPI_DEFINITIONS: Record<Template, KpiDef[]> = {
   general: [
     { key: "revenue_growth", label: "Revenue growth", available: true, format: "percent" },
     { key: "ebitda_growth", label: "EBITDA growth", available: true, format: "percent" },
-    { key: "pat_growth", label: "PAT growth", available: true, format: "percent" },
     { key: "ebitda_margin", label: "EBITDA margin", available: true, format: "percent" },
-    { key: "roce", label: "ROCE", available: true, format: "percent" },
-    { key: "roe", label: "ROE", available: true, format: "percent" },
     { key: "debt_to_equity", label: "D/E", available: true, format: "multiple" },
-    { key: "interest_coverage", label: "Interest coverage", available: true, format: "multiple" },
     { key: "cash_conversion_cycle", label: "Working-capital days", available: true, format: "days" },
-    { key: "fcf", label: "FCF", available: true, format: "crore" },
     { key: "ev_ebitda", label: "EV/EBITDA", available: true, format: "multiple" },
-    { key: "pe", label: "P/E", available: true, format: "multiple" },
   ],
 };
 

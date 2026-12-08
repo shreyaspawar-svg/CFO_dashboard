@@ -55,6 +55,7 @@ from app.metrics import kpi_scorecard as kpi
 from app.metrics import ratios as r
 from app.metrics.comparability import comparable_periods
 from app.routers.financials import get_financials
+from app.services.brsr import brsr_group
 from app.services.universe import get_company
 
 _TTM_QUARTERS = 4
@@ -547,6 +548,11 @@ async def compute_kpi_scorecard(symbol: str) -> dict[str, Any]:
             ],
         }
     )
+
+    # --- Sustainability (BRSR disclosures, annual) ------------------------------
+    sustainability = brsr_group(company.symbol)
+    if sustainability is not None:
+        groups.append(sustainability)
 
     # --- Risk, Compliance & Governance (not derivable from public filings) -----
     groups.append(

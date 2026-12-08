@@ -1,0 +1,68 @@
+{
+  "symbol": "RELIANCE",
+  "report": "Business Responsibility and Sustainability Report 2024-25",
+  "source_url": "https://www.ril.com/sites/default/files/2025-08/BRSR202425.pdf",
+  "basis": "Standalone (Reliance Industries Limited entity only); environment indicators cover the Oil to Chemicals plants and the Oil & Gas (E&P) business in India",
+  "assurance": "BRSR Core indicators independently assured by Deloitte Haskins & Sells LLP",
+  "current_fy": "FY 2024-25",
+  "prior_fy": "FY 2023-24",
+  "metrics": [
+    {
+      "key": "brsr_energy_intensity",
+      "label": "Energy Intensity (GJ / tonne of output)",
+      "value": 5.98, "prior_value": 5.93, "decimals": 2, "suffix": " GJ/t",
+      "lower_is_better": true, "pdf_page": 35,
+      "note": "Total energy consumed per tonne of Oil to Chemicals throughput. Total energy: 48,16,41,954 GJ (FY24: 46,42,00,812 GJ)."
+    },
+    {
+      "key": "brsr_renewable_share",
+      "label": "Renewable Share of Energy",
+      "value": null, "prior_value": null, "derive": "renewable_share", "decimals": 2, "suffix": null,
+      "renewable_gj": 5344930, "total_gj": 481641954, "prior_renewable_gj": 6826744, "prior_total_gj": 464200812,
+      "lower_is_better": false, "pdf_page": 35,
+      "note": "Energy from renewable sources as a share of total energy consumed (derived from the two reported totals)."
+    },
+    {
+      "key": "brsr_ghg_emissions",
+      "label": "Scope 1 + 2 GHG Emissions",
+      "value": 37929391, "prior_value": 37682039, "decimals": 0, "suffix": " tCO2e",
+      "lower_is_better": true, "pdf_page": 36,
+      "note": "Scope 1: 3,64,59,294 tCO2e; Scope 2: 14,70,097 tCO2e (FY24: 3,69,00,275 and 7,81,764). Scope 2 roughly doubled."
+    },
+    {
+      "key": "brsr_ghg_intensity",
+      "label": "GHG Intensity (tCO2e / tonne of output)",
+      "value": 0.471, "prior_value": 0.482, "decimals": 3, "suffix": " tCO2e/t",
+      "lower_is_better": true, "pdf_page": 36,
+      "note": "Scope 1 + 2 emissions per tonne of Oil to Chemicals throughput."
+    },
+    {
+      "key": "brsr_water_intensity",
+      "label": "Water Intensity (kL / tonne of output)",
+      "value": 2.590, "prior_value": 2.610, "decimals": 3, "suffix": " kL/t",
+      "lower_is_better": true, "pdf_page": 35,
+      "note": "Water consumed per tonne of output. Total consumption: 20,84,65,383 kL (FY24: 20,41,00,042 kL)."
+    },
+    {
+      "key": "brsr_waste_generated",
+      "label": "Total Waste Generated",
+      "value": 760123, "prior_value": 666046, "decimals": 0, "suffix": " t",
+      "lower_is_better": true, "pdf_page": 37,
+      "note": "Hazardous waste: 1,21,782 t (FY24: 99,229 t); non-hazardous: 6,33,727 t (FY24: 5,63,013 t)."
+    },
+    {
+      "key": "brsr_ltifr",
+      "label": "LTIFR - Employees (per million hours)",
+      "value": 0.32, "prior_value": 0.29, "decimals": 2, "suffix": null,
+      "lower_is_better": true, "pdf_page": 26,
+      "note": "Lost-time injury frequency rate. Workers: 0.18 (FY24: 0.08)."
+    },
+    {
+      "key": "brsr_fatalities",
+      "label": "Work-related Fatalities",
+      "value": 3, "prior_value": 1, "decimals": 0, "suffix": null,
+      "lower_is_better": true, "pdf_page": 26,
+      "note": "Employees: 0 (FY24: 0); workers: 3 (FY24: 1)."
+    }
+  ]
+}

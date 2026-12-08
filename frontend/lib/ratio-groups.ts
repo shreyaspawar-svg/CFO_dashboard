@@ -16,15 +16,11 @@ const RATIO_GROUPS: Record<Template, RatioGroup[]> = {
       ratios: [
         { key: "gross_margin", label: "Gross margin", available: true, format: "percent" },
         { key: "ebitda_margin", label: "EBITDA margin", available: true, format: "percent" },
-        { key: "ebit_margin", label: "EBIT margin", available: true, format: "percent" },
-        { key: "pat_margin", label: "PAT margin", available: true, format: "percent" },
       ],
     },
     {
       label: "Returns",
       ratios: [
-        { key: "roe", label: "ROE", available: true, format: "percent" },
-        { key: "roce", label: "ROCE", available: true, format: "percent" },
         { key: "roic", label: "ROIC", available: true, format: "percent" },
         { key: "roa", label: "ROA", available: true, format: "percent" },
       ],
@@ -32,18 +28,8 @@ const RATIO_GROUPS: Record<Template, RatioGroup[]> = {
     {
       label: "Leverage",
       ratios: [
-        { key: "debt_to_equity", label: "D/E", available: true, format: "multiple" },
-        { key: "net_debt_to_ebitda", label: "Net debt/EBITDA", available: true, format: "multiple" },
         { key: "interest_coverage", label: "Interest coverage", available: true, format: "multiple" },
         { key: "debt_to_assets", label: "Debt/Assets", available: true, format: "multiple" },
-      ],
-    },
-    {
-      label: "Liquidity",
-      ratios: [
-        { key: "current_ratio", label: "Current ratio", available: true, format: "multiple" },
-        { key: "quick_ratio", label: "Quick ratio", available: true, format: "multiple" },
-        { key: "cash_ratio", label: "Cash ratio", available: true, format: "multiple" },
       ],
     },
     {

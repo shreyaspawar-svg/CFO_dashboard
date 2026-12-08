@@ -45,7 +45,8 @@ function formatValue(entry: KpiScorecardEntry, unit: Unit): string {
     case "x":
       return formatMultiple(entry.value, 2);
     default:
-      return formatIndianNumber(entry.value, 1);
+      // "count" metrics carry their own unit (tCO2e, GJ/t...) from the backend.
+      return `${formatIndianNumber(entry.value, entry.decimals ?? 1)}${entry.suffix ?? ""}`;
   }
 }
 
@@ -66,13 +67,15 @@ function formatDelta(entry: KpiScorecardEntry): string | null {
 
 function KpiTile({ entry, unit }: { entry: KpiScorecardEntry; unit: Unit }) {
   const delta = formatDelta(entry);
-  const signedForColor = LOWER_IS_BETTER.has(entry.key) && entry.qoq_delta != null ? -entry.qoq_delta : entry.qoq_delta;
+  const lowerIsBetter = entry.lower_is_better || LOWER_IS_BETTER.has(entry.key);
+  const signedForColor = lowerIsBetter && entry.qoq_delta != null ? -entry.qoq_delta : entry.qoq_delta;
   const direction = changeDirection(signedForColor);
   // A handful of KPIs fall back to year-over-year (two annual periods)
   // when this free source doesn't report quarterly cash flow at all for
-  // the symbol -- see kpi_scorecard_engine.py. Labelling the delta "QoQ"
-  // in that case would misstate what's actually being compared.
-  const deltaPeriodLabel = entry.label.includes("(Annual)") ? "YoY" : "QoQ";
+  // the symbol -- see kpi_scorecard_engine.py -- and BRSR sustainability
+  // disclosures are annual by nature. Labelling those deltas "QoQ" would
+  // misstate what's actually being compared.
+  const deltaPeriodLabel = entry.comparison ?? (entry.label.includes("(Annual)") ? "YoY" : "QoQ");
 
   return (
     <div className="rounded-lg border border-border bg-surface p-3">
@@ -167,7 +170,20 @@ export function KpiScorecardTab({ symbol }: { symbol: string; template: string }
 
       {data.groups.filter((g) => !HIDDEN_GROUPS.has(g.name)).map((group) => (
         <div key={group.name} className="rounded-lg border border-border bg-surface p-4">
-          <h3 className="mb-2 text-sm font-medium">{group.name}</h3>
+          <h3 className={cn("text-sm font-medium", group.source_note ? "mb-1" : "mb-2")}>{group.name}</h3>
+          {group.source_note && (
+            <p className="mb-3 text-[11px] leading-snug text-muted">
+              Source: {group.source_note}
+              {group.source_url && (
+                <>
+                  {" "}
+                  <a href={group.source_url} target="_blank" rel="noreferrer" className="text-accent underline">
+                    View report
+                  </a>
+                </>
+              )}
+            </p>
+          )}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {group.entries.map((entry) => (
               <KpiTile key={entry.key} entry={entry} unit={unit} />

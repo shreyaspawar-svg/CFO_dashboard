@@ -19,14 +19,11 @@ const BalanceSheetTab = dynamic(() =>
   import("@/components/tabs/balance-sheet-tab").then((m) => m.BalanceSheetTab)
 );
 const CashFlowTab = dynamic(() => import("@/components/tabs/cash-flow-tab").then((m) => m.CashFlowTab));
-const ValuationTab = dynamic(() => import("@/components/tabs/valuation-tab").then((m) => m.ValuationTab));
 const PeersTab = dynamic(() => import("@/components/tabs/peers-tab").then((m) => m.PeersTab));
-const ShareholdingEventsTab = dynamic(() =>
-  import("@/components/tabs/shareholding-events-tab").then((m) => m.ShareholdingEventsTab)
-);
 const KpiScorecardTab = dynamic(() =>
   import("@/components/tabs/kpi-scorecard-tab").then((m) => m.KpiScorecardTab)
 );
+const SegmentsTab = dynamic(() => import("@/components/tabs/segments-tab").then((m) => m.SegmentsTab));
 
 const TABS = [
   "Overview",
@@ -34,10 +31,9 @@ const TABS = [
   "Balance Sheet",
   "Cash Flow",
   "Ratios",
-  "Valuation",
   "Peers",
-  "Shareholding & Events",
   "KPI Scorecard",
+  "Segments & Forecast",
 ] as const;
 
 export function TabsShell({ symbol, template }: { symbol: string; template: string }) {
@@ -85,14 +81,12 @@ export function TabsShell({ symbol, template }: { symbol: string; template: stri
           <BalanceSheetTab symbol={symbol} template={template} />
         ) : active === "Cash Flow" ? (
           <CashFlowTab symbol={symbol} template={template} />
-        ) : active === "Valuation" ? (
-          <ValuationTab symbol={symbol} template={template} />
         ) : active === "Peers" ? (
           <PeersTab symbol={symbol} template={template} />
-        ) : active === "Shareholding & Events" ? (
-          <ShareholdingEventsTab symbol={symbol} template={template} />
-        ) : (
+        ) : active === "KPI Scorecard" ? (
           <KpiScorecardTab symbol={symbol} template={template} />
+        ) : (
+          <SegmentsTab symbol={symbol} template={template} />
         )}
       </div>
     </div>
