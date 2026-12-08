@@ -185,8 +185,29 @@ def _normalize_statement(
     return periods
 
 
+def _fill_derivable_income_fields(periods: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Rebuild revenue and EBITDA from their accounting identities when
+    Yahoo omits the reported line but still sends its components:
+    revenue = gross profit + cost of revenue, EBITDA = EBIT + depreciation.
+
+    Seen live from Dec 2026: Yahoo's fundamentals-timeseries stopped
+    returning TotalRevenue and EBITDA for RELIANCE.NS while still returning
+    GrossProfit, CostOfRevenue, EBIT and ReconciledDepreciation, which blanked
+    every revenue- and EBITDA-based KPI. Both identities reproduce Yahoo's own
+    reported figures exactly (0.000% difference) on every recorded fixture
+    period, so a filled value is the reported number, not an estimate. A
+    reported value is never overwritten. See backend/docs/data-notes.md."""
+    for period in periods:
+        items = period["line_items"]
+        if items.get("revenue") is None and items.get("gross_profit") is not None and items.get("cogs") is not None:
+            items["revenue"] = items["gross_profit"] + items["cogs"]
+        if items.get("ebitda") is None and items.get("ebit") is not None and items.get("d_and_a") is not None:
+            items["ebitda"] = items["ebit"] + items["d_and_a"]
+    return periods
+
+
 def normalize_income_statement(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    return _normalize_statement(records, INCOME_STATEMENT_MAP)
+    return _fill_derivable_income_fields(_normalize_statement(records, INCOME_STATEMENT_MAP))
 
 
 def normalize_balance_sheet(records: list[dict[str, Any]]) -> list[dict[str, Any]]:

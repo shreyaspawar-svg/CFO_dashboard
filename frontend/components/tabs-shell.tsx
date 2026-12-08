@@ -60,7 +60,9 @@ export function TabsShell({ symbol, template }: { symbol: string; template: stri
             tabIndex={active === tab ? 0 : -1}
             onClick={() => setActive(tab)}
             className={cn(
-              "shrink-0 border-b-2 px-3 py-2.5 text-sm transition-colors",
+              // lg:flex-1 spreads the eight tabs across the full bar instead
+              // of bunching them left with an empty gap on the right.
+              "shrink-0 whitespace-nowrap border-b-2 px-3 py-2.5 text-center text-sm transition-colors lg:flex-1",
               active === tab
                 ? "border-accent text-accent"
                 : "border-transparent text-muted hover:text-foreground"

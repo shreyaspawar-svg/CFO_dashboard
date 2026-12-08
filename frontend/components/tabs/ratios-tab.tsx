@@ -30,17 +30,22 @@ export function RatiosTab({ symbol, template }: { symbol: string; template: stri
         <StrengthsWatchouts signals={ratios.signals ?? []} />
       </ErrorBoundary>
 
-      {groups.map((group) => (
-        <ErrorBoundary key={group.label} region={`ratio group: ${group.label}`}>
-          <RatioCardGroup
-            group={group}
-            ratios={ratios}
-            glossary={glossary}
-            comparableFrom={comparableFrom}
-            unit={unit}
-          />
-        </ErrorBoundary>
-      ))}
+      {/* Small groups (2-3 cards) pair up side by side; larger ones take the
+          full width -- so the trimmed ratio set leaves no half-empty rows. */}
+      <div className="grid grid-cols-1 gap-x-6 gap-y-4 lg:grid-cols-2">
+        {groups.map((group) => (
+          <ErrorBoundary key={group.label} region={`ratio group: ${group.label}`}>
+            <RatioCardGroup
+              group={group}
+              ratios={ratios}
+              glossary={glossary}
+              comparableFrom={comparableFrom}
+              unit={unit}
+              className={group.ratios.length >= 4 ? "lg:col-span-2" : undefined}
+            />
+          </ErrorBoundary>
+        ))}
+      </div>
 
       <ErrorBoundary region="dupont decomposition">
         <DupontChart symbol={symbol} ratios={ratios} comparableFrom={comparableFrom} template={template} />

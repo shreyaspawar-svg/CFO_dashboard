@@ -56,6 +56,7 @@ from app.metrics import ratios as r
 from app.metrics.comparability import comparable_periods
 from app.routers.financials import get_financials
 from app.services.brsr import brsr_group
+from app.services.segments_engine import quarterly_reported_ebitda
 from app.services.universe import get_company
 
 _TTM_QUARTERS = 4
@@ -148,6 +149,11 @@ def _entry(
     }
 
 
+def _join_notes(*notes: str | None) -> str | None:
+    present = [n for n in notes if n]
+    return " ".join(present) if present else None
+
+
 _UNAVAILABLE_OPERATIONAL = (
     "Not available from free financial-data sources -- requires internal "
     "plant-level operations data (production volumes, installed capacity, "
@@ -189,6 +195,22 @@ async def compute_kpi_scorecard(symbol: str) -> dict[str, Any]:
     annual_cashflow_periods, _ = comparable_periods(symbol, [p.model_dump() for p in annual.cash_flow])
 
     aligned = _step_align(income_periods, balance_periods, cashflow_periods)
+
+    # Yahoo's quarterly feed no longer carries EBITDA or depreciation for
+    # RELIANCE, so quarterly EBITDA can't be rebuilt from it. Fall back to the
+    # company's own reported total segment EBITDA for the same quarter-end
+    # (cited data in backend/data/reliance_segments.json) -- never a figure
+    # Yahoo did report, and the tiles say where the number came from.
+    reported_ebitda = quarterly_reported_ebitda(company.symbol)
+    ebitda_from_releases = False
+    for p in aligned:
+        if p["income"].get("ebitda") is None and p["period_end"] in reported_ebitda:
+            p["income"] = {**p["income"], "ebitda": reported_ebitda[p["period_end"]]}
+            ebitda_from_releases = True
+    ebitda_source_note = (
+        "Quarterly EBITDA is RIL's reported total segment EBITDA from its results releases "
+        "(not in this free data feed)." if ebitda_from_releases else None
+    )
 
     n = len(aligned)
     if n < 2:
@@ -312,14 +334,15 @@ async def compute_kpi_scorecard(symbol: str) -> dict[str, Any]:
                     ebitda_margin_cur,
                     ebitda_margin_prev,
                     is_margin=True,
-                    driver_note=(
+                    driver_note=_join_notes(
                         f"EBITDA margin moved from {ebitda_margin_prev:.1f}% to {ebitda_margin_cur:.1f}% "
                         f"as EBITDA changed {r.yoy_growth(ebitda_cur, ebitda_prev):+.1f}% against revenue "
                         f"growth of {r.yoy_growth(rev_cur, rev_prev):+.1f}%."
                         if None not in (ebitda_margin_prev, ebitda_margin_cur, rev_cur, rev_prev)
                         and r.yoy_growth(ebitda_cur, ebitda_prev) is not None
                         and r.yoy_growth(rev_cur, rev_prev) is not None
-                        else None
+                        else None,
+                        ebitda_source_note,
                     ),
                 ),
                 _entry(
@@ -426,7 +449,7 @@ async def compute_kpi_scorecard(symbol: str) -> dict[str, Any]:
                     reason="Needs trailing-twelve-month EBITDA; insufficient quarterly history."
                     if net_debt_to_ebitda_cur is None
                     else None,
-                    driver_note=_with_stale_note(None),
+                    driver_note=_with_stale_note(ebitda_source_note),
                 ),
                 _entry(
                     "cash_balance",

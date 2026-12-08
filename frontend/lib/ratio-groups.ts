@@ -32,6 +32,17 @@ const RATIO_GROUPS: Record<Template, RatioGroup[]> = {
         { key: "debt_to_assets", label: "Debt/Assets", available: true, format: "multiple" },
       ],
     },
+    // Cash flow before Efficiency so the Ratios tab pairs the small groups
+    // (Profitability | Returns, Leverage | Cash flow) and gives Efficiency's
+    // five cards a full-width row.
+    {
+      label: "Cash flow",
+      ratios: [
+        { key: "fcf_margin", label: "FCF margin", available: true, format: "percent" },
+        { key: "cfo_to_pat", label: "CFO/PAT", available: true, format: "multiple" },
+        { key: "capex_intensity", label: "Capex intensity", available: true, format: "percent" },
+      ],
+    },
     {
       label: "Efficiency",
       ratios: [
@@ -40,14 +51,6 @@ const RATIO_GROUPS: Record<Template, RatioGroup[]> = {
         { key: "debtor_days", label: "Debtor days", available: true, format: "days" },
         { key: "payable_days", label: "Payable days", available: true, format: "days" },
         { key: "cash_conversion_cycle", label: "Cash conversion cycle", available: true, format: "days" },
-      ],
-    },
-    {
-      label: "Cash flow",
-      ratios: [
-        { key: "fcf_margin", label: "FCF margin", available: true, format: "percent" },
-        { key: "cfo_to_pat", label: "CFO/PAT", available: true, format: "multiple" },
-        { key: "capex_intensity", label: "Capex intensity", available: true, format: "percent" },
       ],
     },
   ],

@@ -78,7 +78,9 @@ function KpiTile({ entry, unit }: { entry: KpiScorecardEntry; unit: Unit }) {
   const deltaPeriodLabel = entry.comparison ?? (entry.label.includes("(Annual)") ? "YoY" : "QoQ");
 
   return (
-    <div className="rounded-lg border border-border bg-surface p-3">
+    // Three per row on desktop; `grow` lets a short last row (e.g. 5 = 3 + 2)
+    // stretch to the full width instead of leaving an empty slot.
+    <div className="grow basis-full rounded-lg border border-border bg-surface p-3 sm:basis-[calc(50%-0.375rem)] lg:basis-[calc(33.333%-0.5rem)]">
       <div className="text-xs text-muted">{entry.label}</div>
       {entry.method === "unavailable" ? (
         <>
@@ -184,7 +186,7 @@ export function KpiScorecardTab({ symbol }: { symbol: string; template: string }
               )}
             </p>
           )}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="flex flex-wrap gap-3">
             {group.entries.map((entry) => (
               <KpiTile key={entry.key} entry={entry} unit={unit} />
             ))}

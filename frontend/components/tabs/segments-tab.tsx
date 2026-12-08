@@ -429,8 +429,11 @@ function ForecastSection({ data, unit, theme }: { data: SegmentsResponse; unit: 
     <Card>
       <SectionTitle title="Predictive forecast: 5 operational KPIs (ML)" subtitle={data.model_description} />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {data.forecasts.map((f) => (
-          <ForecastChart key={f.key} f={f} unit={unit} theme={theme} />
+        {data.forecasts.map((f, i) => (
+          // An odd last chart spans both columns rather than leaving a gap.
+          <div key={f.key} className={i === data.forecasts.length - 1 && data.forecasts.length % 2 === 1 ? "lg:col-span-2" : undefined}>
+            <ForecastChart f={f} unit={unit} theme={theme} />
+          </div>
         ))}
       </div>
     </Card>

@@ -51,6 +51,16 @@ def has_segment_data(symbol: str) -> bool:
     return _load().get("symbol") == symbol
 
 
+def quarterly_reported_ebitda(symbol: str) -> dict[str, float]:
+    """Total segment EBITDA per quarter-end date (₹ crore), as printed in the
+    company's results releases. Used by the KPI scorecard as the quarterly
+    EBITDA source when Yahoo's feed omits it (see backend/docs/data-notes.md,
+    "TotalRevenue and EBITDA dropped"). Empty for symbols without segment data."""
+    if not has_segment_data(symbol):
+        return {}
+    return {q["period_end"]: float(sum(q["ebitda"].values())) for q in _load()["quarterly"]}
+
+
 def _next_quarter_labels(last_label: str, n: int) -> list[str]:
     """'Q2 FY27' -> ['Q3 FY27', 'Q4 FY27', 'Q1 FY28', ...]."""
     q, fy = last_label.split()

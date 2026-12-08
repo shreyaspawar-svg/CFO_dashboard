@@ -7,6 +7,28 @@ tradeoff. See also `backend/data/corporate_actions.json` for the narrower
 case of demergers/spinoffs/mergers that make part of a symbol's history
 non-comparable.
 
+## RELIANCE: `TotalRevenue` and `EBITDA` dropped from the feed (Dec 2026)
+
+**Symptom:** after a redeploy, five of the six headline KPIs (revenue growth,
+EBITDA growth, EBITDA margin, working-capital days, EV/EBITDA) showed "—" on
+production; only D/E (balance-sheet only) survived. The financials response
+warned "Income statement missing fields: ebitda, eps_basic, eps_diluted, ...,
+revenue".
+
+**Cause:** Yahoo's fundamentals-timeseries now returns RELIANCE.NS's income
+statement with only 12 keys -- no `TotalRevenue`, `EBITDA`, `BasicEPS` or
+`DilutedEPS` -- while still returning `GrossProfit`, `CostOfRevenue`, `EBIT` and
+`ReconciledDepreciation`. Reproduced locally, so it is the source, not Render.
+
+**Fix:** `normalize._fill_derivable_income_fields` rebuilds the missing lines
+from their identities -- revenue = gross profit + cost of revenue, EBITDA =
+EBIT + depreciation -- only when the reported line is absent. On every recorded
+TCS and BSE fixture period (annual and quarterly) both identities reproduce
+Yahoo's reported value with 0.000% difference, so a filled value is the
+reported figure, not an estimate. EPS is not rebuilt (it needs a
+period-matched share count); it only fed the valuation views that the
+mid-semester review removed.
+
 ## HDFCBANK: `StockholdersEquity` oscillates between quarters (Phase 2.2)
 
 **Symptom.** Our own book value per share for HDFCBANK (₹530.58, from
