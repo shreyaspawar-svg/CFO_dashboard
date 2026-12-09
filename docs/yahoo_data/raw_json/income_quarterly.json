@@ -1,0 +1,718 @@
+{
+  "timeseries": {
+    "result": [
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyGrossProfit"
+          ]
+        },
+        "timestamp": [
+          1751241600,
+          1767139200,
+          1774915200,
+          1782777600,
+          1790726400
+        ],
+        "quarterlyGrossProfit": [
+          {
+            "dataId": 20046,
+            "asOfDate": "2025-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 771400000000.0,
+              "fmt": "771.40B"
+            }
+          },
+          {
+            "dataId": 20046,
+            "asOfDate": "2025-12-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 786550000000.0,
+              "fmt": "786.55B"
+            }
+          },
+          {
+            "dataId": 20046,
+            "asOfDate": "2026-03-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 782090000000.0,
+              "fmt": "782.09B"
+            }
+          },
+          {
+            "dataId": 20046,
+            "asOfDate": "2026-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 830040000000.0,
+              "fmt": "830.04B"
+            }
+          },
+          {
+            "dataId": 20046,
+            "asOfDate": "2026-09-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 896030000000.0,
+              "fmt": "896.03B"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyTaxProvision"
+          ]
+        },
+        "timestamp": [
+          1751241600,
+          1767139200,
+          1774915200,
+          1782777600,
+          1790726400
+        ],
+        "quarterlyTaxProvision": [
+          {
+            "dataId": 20145,
+            "asOfDate": "2025-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 64650000000.0,
+              "fmt": "64.65B"
+            }
+          },
+          {
+            "dataId": 20145,
+            "asOfDate": "2025-12-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 75300000000.0,
+              "fmt": "75.30B"
+            }
+          },
+          {
+            "dataId": 20145,
+            "asOfDate": "2026-03-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 65790000000.0,
+              "fmt": "65.79B"
+            }
+          },
+          {
+            "dataId": 20145,
+            "asOfDate": "2026-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 76290000000.0,
+              "fmt": "76.29B"
+            }
+          },
+          {
+            "dataId": 20145,
+            "asOfDate": "2026-09-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 93630000000.0,
+              "fmt": "93.63B"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyInterestExpense"
+          ]
+        },
+        "timestamp": [
+          1751241600,
+          1767139200,
+          1774915200,
+          1782777600,
+          1790726400
+        ],
+        "quarterlyInterestExpense": [
+          {
+            "dataId": 20057,
+            "asOfDate": "2025-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 70360000000.0,
+              "fmt": "70.36B"
+            }
+          },
+          {
+            "dataId": 20057,
+            "asOfDate": "2025-12-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 66130000000.0,
+              "fmt": "66.13B"
+            }
+          },
+          {
+            "dataId": 20057,
+            "asOfDate": "2026-03-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 65850000000.0,
+              "fmt": "65.85B"
+            }
+          },
+          {
+            "dataId": 20057,
+            "asOfDate": "2026-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 83370000000.0,
+              "fmt": "83.37B"
+            }
+          },
+          {
+            "dataId": 20057,
+            "asOfDate": "2026-09-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 84810000000.0,
+              "fmt": "84.81B"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyOperatingIncome"
+          ]
+        },
+        "timestamp": [
+          1751241600,
+          1767139200,
+          1774915200,
+          1782777600,
+          1790726400
+        ],
+        "quarterlyOperatingIncome": [
+          {
+            "dataId": 20109,
+            "asOfDate": "2025-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 290630000000.0,
+              "fmt": "290.63B"
+            }
+          },
+          {
+            "dataId": 20109,
+            "asOfDate": "2025-12-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 313960000000.0,
+              "fmt": "313.96B"
+            }
+          },
+          {
+            "dataId": 20109,
+            "asOfDate": "2026-03-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 293330000000.0,
+              "fmt": "293.33B"
+            }
+          },
+          {
+            "dataId": 20109,
+            "asOfDate": "2026-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 324170000000.0,
+              "fmt": "324.17B"
+            }
+          },
+          {
+            "dataId": 20109,
+            "asOfDate": "2026-09-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 413010000000.0,
+              "fmt": "413.01B"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyNetIncome"
+          ]
+        },
+        "timestamp": [
+          1751241600,
+          1767139200,
+          1774915200,
+          1782777600,
+          1790726400
+        ],
+        "quarterlyNetIncome": [
+          {
+            "dataId": 20091,
+            "asOfDate": "2025-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 269940000000.0,
+              "fmt": "269.94B"
+            }
+          },
+          {
+            "dataId": 20091,
+            "asOfDate": "2025-12-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 186450000000.0,
+              "fmt": "186.45B"
+            }
+          },
+          {
+            "dataId": 20091,
+            "asOfDate": "2026-03-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 169710000000.0,
+              "fmt": "169.71B"
+            }
+          },
+          {
+            "dataId": 20091,
+            "asOfDate": "2026-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 209460000000.0,
+              "fmt": "209.46B"
+            }
+          },
+          {
+            "dataId": 20091,
+            "asOfDate": "2026-09-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 255480000000.0,
+              "fmt": "255.48B"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyEBIT"
+          ]
+        },
+        "timestamp": [
+          1751241600,
+          1767139200,
+          1774915200,
+          1782777600,
+          1790726400
+        ],
+        "quarterlyEBIT": [
+          {
+            "dataId": 20189,
+            "asOfDate": "2025-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 441820000000.0,
+              "fmt": "441.82B"
+            }
+          },
+          {
+            "dataId": 20189,
+            "asOfDate": "2025-12-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 363100000000.0,
+              "fmt": "363.10B"
+            }
+          },
+          {
+            "dataId": 20189,
+            "asOfDate": "2026-03-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 337800000000.0,
+              "fmt": "337.80B"
+            }
+          },
+          {
+            "dataId": 20189,
+            "asOfDate": "2026-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 389670000000.0,
+              "fmt": "389.67B"
+            }
+          },
+          {
+            "dataId": 20189,
+            "asOfDate": "2026-09-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 470940000000.0,
+              "fmt": "470.94B"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyNetInterestIncome"
+          ]
+        },
+        "timestamp": [
+          1751241600,
+          1767139200,
+          1774915200,
+          1782777600,
+          1790726400
+        ],
+        "quarterlyNetInterestIncome": [
+          {
+            "dataId": 20095,
+            "asOfDate": "2025-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -70360000000.0,
+              "fmt": "-70.36B"
+            }
+          },
+          {
+            "dataId": 20095,
+            "asOfDate": "2025-12-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -66130000000.0,
+              "fmt": "-66.13B"
+            }
+          },
+          {
+            "dataId": 20095,
+            "asOfDate": "2026-03-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -65850000000.0,
+              "fmt": "-65.85B"
+            }
+          },
+          {
+            "dataId": 20095,
+            "asOfDate": "2026-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -83370000000.0,
+              "fmt": "-83.37B"
+            }
+          },
+          {
+            "dataId": 20095,
+            "asOfDate": "2026-09-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -84810000000.0,
+              "fmt": "-84.81B"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyPretaxIncome"
+          ]
+        },
+        "timestamp": [
+          1751241600,
+          1767139200,
+          1774915200,
+          1782777600,
+          1790726400
+        ],
+        "quarterlyPretaxIncome": [
+          {
+            "dataId": 20136,
+            "asOfDate": "2025-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 371460000000.0,
+              "fmt": "371.46B"
+            }
+          },
+          {
+            "dataId": 20136,
+            "asOfDate": "2025-12-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 296970000000.0,
+              "fmt": "296.97B"
+            }
+          },
+          {
+            "dataId": 20136,
+            "asOfDate": "2026-03-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 271950000000.0,
+              "fmt": "271.95B"
+            }
+          },
+          {
+            "dataId": 20136,
+            "asOfDate": "2026-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 306300000000.0,
+              "fmt": "306.30B"
+            }
+          },
+          {
+            "dataId": 20136,
+            "asOfDate": "2026-09-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 386130000000.0,
+              "fmt": "386.13B"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyCostOfRevenue"
+          ]
+        },
+        "timestamp": [
+          1751241600,
+          1767139200,
+          1774915200,
+          1782777600,
+          1790726400
+        ],
+        "quarterlyCostOfRevenue": [
+          {
+            "dataId": 20013,
+            "asOfDate": "2025-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 1664920000000.0,
+              "fmt": "1.66T"
+            }
+          },
+          {
+            "dataId": 20013,
+            "asOfDate": "2025-12-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 1862500000000.0,
+              "fmt": "1.86T"
+            }
+          },
+          {
+            "dataId": 20013,
+            "asOfDate": "2026-03-31",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 2158500000000.0,
+              "fmt": "2.16T"
+            }
+          },
+          {
+            "dataId": 20013,
+            "asOfDate": "2026-06-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 2264640000000.0,
+              "fmt": "2.26T"
+            }
+          },
+          {
+            "dataId": 20013,
+            "asOfDate": "2026-09-30",
+            "periodType": "3M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 2409980000000.0,
+              "fmt": "2.41T"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyEBITDA"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyReconciledDepreciation"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyBasicEPS"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyDilutedEPS"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyNonInterestExpense"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyInterestIncome"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyTotalPremiumsEarned"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyTotalRevenue"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyNonInterestIncome"
+          ]
+        }
+      }
+    ],
+    "error": null
+  }
+}

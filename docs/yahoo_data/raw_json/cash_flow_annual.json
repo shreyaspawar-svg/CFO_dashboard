@@ -1,0 +1,423 @@
+{
+  "timeseries": {
+    "result": [
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "annualInvestingCashFlow"
+          ]
+        },
+        "timestamp": [
+          1680220800,
+          1711843200,
+          1743379200,
+          1774915200
+        ],
+        "annualInvestingCashFlow": [
+          {
+            "dataId": 26013,
+            "asOfDate": "2023-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -912350000000.0,
+              "fmt": "-912.35B"
+            }
+          },
+          {
+            "dataId": 26013,
+            "asOfDate": "2024-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -1135810000000.0,
+              "fmt": "-1.14T"
+            }
+          },
+          {
+            "dataId": 26013,
+            "asOfDate": "2025-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -1375350000000.0,
+              "fmt": "-1.38T"
+            }
+          },
+          {
+            "dataId": 26013,
+            "asOfDate": "2026-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -1010890000000.0,
+              "fmt": "-1.01T"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "annualOperatingCashFlow"
+          ]
+        },
+        "timestamp": [
+          1680220800,
+          1711843200,
+          1743379200,
+          1774915200
+        ],
+        "annualOperatingCashFlow": [
+          {
+            "dataId": 26014,
+            "asOfDate": "2023-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 1150320000000.0,
+              "fmt": "1.15T"
+            }
+          },
+          {
+            "dataId": 26014,
+            "asOfDate": "2024-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 1587880000000.0,
+              "fmt": "1.59T"
+            }
+          },
+          {
+            "dataId": 26014,
+            "asOfDate": "2025-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 1787030000000.0,
+              "fmt": "1.79T"
+            }
+          },
+          {
+            "dataId": 26014,
+            "asOfDate": "2026-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 1921130000000.0,
+              "fmt": "1.92T"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "annualFinancingCashFlow"
+          ]
+        },
+        "timestamp": [
+          1680220800,
+          1711843200,
+          1743379200,
+          1774915200
+        ],
+        "annualFinancingCashFlow": [
+          {
+            "dataId": 26012,
+            "asOfDate": "2023-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 104550000000.0,
+              "fmt": "104.55B"
+            }
+          },
+          {
+            "dataId": 26012,
+            "asOfDate": "2024-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -166460000000.0,
+              "fmt": "-166.46B"
+            }
+          },
+          {
+            "dataId": 26012,
+            "asOfDate": "2025-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -318910000000.0,
+              "fmt": "-318.91B"
+            }
+          },
+          {
+            "dataId": 26012,
+            "asOfDate": "2026-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -515490000000.0,
+              "fmt": "-515.49B"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "annualFreeCashFlow"
+          ]
+        },
+        "timestamp": [
+          1680220800,
+          1711843200,
+          1743379200,
+          1774915200
+        ],
+        "annualFreeCashFlow": [
+          {
+            "dataId": 26185,
+            "asOfDate": "2023-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -259560000000.0,
+              "fmt": "-259.56B"
+            }
+          },
+          {
+            "dataId": 26185,
+            "asOfDate": "2024-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 59050000000.0,
+              "fmt": "59.05B"
+            }
+          },
+          {
+            "dataId": 26185,
+            "asOfDate": "2025-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 387360000000.0,
+              "fmt": "387.36B"
+            }
+          },
+          {
+            "dataId": 26185,
+            "asOfDate": "2026-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 691970000000.0,
+              "fmt": "691.97B"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "annualEndCashPosition"
+          ]
+        },
+        "timestamp": [
+          1680220800,
+          1711843200,
+          1743379200,
+          1774915200
+        ],
+        "annualEndCashPosition": [
+          {
+            "dataId": 26016,
+            "asOfDate": "2023-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 686640000000.0,
+              "fmt": "686.64B"
+            }
+          },
+          {
+            "dataId": 26016,
+            "asOfDate": "2024-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 972250000000.0,
+              "fmt": "972.25B"
+            }
+          },
+          {
+            "dataId": 26016,
+            "asOfDate": "2025-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 1065020000000.0,
+              "fmt": "1.07T"
+            }
+          },
+          {
+            "dataId": 26016,
+            "asOfDate": "2026-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 1459770000000.0,
+              "fmt": "1.46T"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "annualBeginningCashPosition"
+          ]
+        },
+        "timestamp": [
+          1680220800,
+          1711843200,
+          1743379200,
+          1774915200
+        ],
+        "annualBeginningCashPosition": [
+          {
+            "dataId": 26015,
+            "asOfDate": "2023-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 361780000000.0,
+              "fmt": "361.78B"
+            }
+          },
+          {
+            "dataId": 26015,
+            "asOfDate": "2024-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 686640000000.0,
+              "fmt": "686.64B"
+            }
+          },
+          {
+            "dataId": 26015,
+            "asOfDate": "2025-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 972250000000.0,
+              "fmt": "972.25B"
+            }
+          },
+          {
+            "dataId": 26015,
+            "asOfDate": "2026-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": 1065020000000.0,
+              "fmt": "1.07T"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "annualCapitalExpenditure"
+          ]
+        },
+        "timestamp": [
+          1680220800,
+          1711843200,
+          1743379200,
+          1774915200
+        ],
+        "annualCapitalExpenditure": [
+          {
+            "dataId": 26005,
+            "asOfDate": "2023-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -1409880000000.0,
+              "fmt": "-1.41T"
+            }
+          },
+          {
+            "dataId": 26005,
+            "asOfDate": "2024-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -1528830000000.0,
+              "fmt": "-1.53T"
+            }
+          },
+          {
+            "dataId": 26005,
+            "asOfDate": "2025-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -1399670000000.0,
+              "fmt": "-1.40T"
+            }
+          },
+          {
+            "dataId": 26005,
+            "asOfDate": "2026-03-31",
+            "periodType": "12M",
+            "currencyCode": "INR",
+            "reportedValue": {
+              "raw": -1229160000000.0,
+              "fmt": "-1.23T"
+            }
+          }
+        ]
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "annualEffectOfExchangeRateChanges"
+          ]
+        }
+      }
+    ],
+    "error": null
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "timeseries": {
+    "result": [
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyFinancingCashFlow"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyBeginningCashPosition"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyEndCashPosition"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyInvestingCashFlow"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyOperatingCashFlow"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyCapitalExpenditure"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyFreeCashFlow"
+          ]
+        }
+      },
+      {
+        "meta": {
+          "symbol": [
+            "RELIANCE.NS"
+          ],
+          "type": [
+            "quarterlyEffectOfExchangeRateChanges"
+          ]
+        }
+      }
+    ],
+    "error": null
+  }
+}
